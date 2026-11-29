@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "check:names": "node scripts/check-static-names.mjs",
+    "build:silhouette": "node scripts/generate-guahan-silhouette.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -29,6 +30,8 @@
     "globals": "^17.4.0",
     "pg": "^8.21.0",
     "sharp": "^0.34.5",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
     "vite": "^8.0.4"
   }
 }
