@@ -354,6 +354,51 @@
   50% { transform: scale(1.02); }
 }
 
+/* ─── The island in the centre (720px and wider) ──────────────── */
+
+/* A watermark of Guåhan in the empty middle of the ring
+   (src/assets/guahan-silhouette.svg, drawn inline). It is 210px wide on
+   the 650px wheel and 230px on the 720px wheel, which leaves at least 50px
+   between its box and the nearest month position. A soft palm-leaf green
+   at low opacity, under the positions in weight, and distinct from the
+   spring tint (#7CC47F) because the island stands for the whole year; a
+   lighter green in dark mode so it shows on navy. Not shown in the grid
+   below 720px. */
+.months-wheel__island {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .months-wheel__island {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 210px;
+    transform: translate(-50%, -50%);
+    color: #7FA978;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .months-wheel__island svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  :root[data-theme="dark"] .months-wheel__island {
+    color: #A8CBA3;
+    opacity: 0.25;
+  }
+}
+
+@media (min-width: 1280px) {
+  .months-wheel__island {
+    width: 230px;
+  }
+}
+
 /* ─── Wide screens: the tray beside the wheel ─────────────────── */
 
 @media (min-width: 1024px) {
