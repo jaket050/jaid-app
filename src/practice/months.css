@@ -359,11 +359,14 @@
 /* A watermark of Guåhan in the empty middle of the ring
    (src/assets/guahan-silhouette.svg, drawn inline). It is 210px wide on
    the 650px wheel and 230px on the 720px wheel, which leaves at least 50px
-   between its box and the nearest month position. A soft palm-leaf green
-   at low opacity, under the positions in weight, and distinct from the
-   spring tint (#7CC47F) because the island stands for the whole year; a
-   lighter green in dark mode so it shows on navy. Not shown in the grid
-   below 720px. */
+   between its box and the nearest month position. Palm-leaf greens,
+   under the positions in weight and distinct from the spring tint
+   (#7CC47F) because the island stands for the whole year. A radial
+   gradient, darker at the edges and lighter in the middle, shades it like
+   a raised surface (MonthsGame.jsx draws the gradient; the stop colors are
+   set here per theme). A small drop shadow (light mode) or green glow
+   (dark mode) grounds it. Static: no transition or animation. Not shown
+   in the grid below 720px. */
 .months-wheel__island {
   display: none;
 }
@@ -376,20 +379,52 @@
     top: 50%;
     width: 210px;
     transform: translate(-50%, -50%);
-    color: #7FA978;
-    opacity: 0.28;
     pointer-events: none;
+  }
+
+  /* Light mode: palm greens at 40%, the island's whole opacity (the item
+     itself is fully opaque, so the two do not multiply). */
+  .months-wheel__island-edge {
+    stop-color: #5E8359;
+    stop-opacity: 0.4;
+  }
+
+  .months-wheel__island-center {
+    stop-color: #A4CA9E;
+    stop-opacity: 0.4;
   }
 
   .months-wheel__island svg {
     display: block;
     width: 100%;
     height: auto;
+    /* Half the earlier 24px blur and 0.25 opacity, so it grounds the
+       island without competing with the shading. Being cast from the 40%
+       island, it shows at about 0.05. */
+    filter: drop-shadow(0 8px 12px rgba(74, 100, 71, 0.125));
+  }
+
+  /* Dark mode: a medium sage edge and a muted green centre, fully opaque,
+     so the island lifts off the navy as land. A light green glow instead
+     of a shadow, which reads wrong on navy; it is on this item so it is
+     cast from the opaque island at its full strength, half the earlier
+     24px blur and 0.15 opacity. */
+  :root[data-theme="dark"] .months-wheel__island-edge {
+    stop-color: #4A6B4A;
+    stop-opacity: 1;
+  }
+
+  :root[data-theme="dark"] .months-wheel__island-center {
+    stop-color: #5F7F5A;
+    stop-opacity: 1;
   }
 
   :root[data-theme="dark"] .months-wheel__island {
-    color: #A8CBA3;
-    opacity: 0.25;
+    filter: drop-shadow(0 8px 12px rgba(168, 203, 163, 0.075));
+  }
+
+  :root[data-theme="dark"] .months-wheel__island svg {
+    filter: none;
   }
 }
 
