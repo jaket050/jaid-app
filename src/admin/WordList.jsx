@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { adminApi } from './adminApi'
+import { compareChamorro } from '../utils/chamorroSort'
 
 function EditableCell({ value, onSave, multiline = false }) {
   const [editing, setEditing] = useState(false)
@@ -245,9 +246,7 @@ function WordList({ token, words, categories, loading, error, onChanged }) {
     const matches = categoryFilter
       ? words.filter((w) => w.category === categoryFilter)
       : words
-    return [...matches].sort((a, b) =>
-      (a.chamorro || '').localeCompare(b.chamorro || '')
-    )
+    return [...matches].sort((a, b) => compareChamorro(a.chamorro, b.chamorro))
   }, [words, categoryFilter])
 
   const updateField = async (id, field, value) => {
