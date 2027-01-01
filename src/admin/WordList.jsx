@@ -240,9 +240,16 @@ function WordList({ token, words, categories, loading, error, onChanged }) {
   const [editingId, setEditingId] = useState(null)
   const [categoryFilter, setCategoryFilter] = useState('')
 
+  // Category A-Z, then CHamoru word A-Z within each category.
   const visibleWords = useMemo(() => {
-    if (!categoryFilter) return words
-    return words.filter((w) => w.category === categoryFilter)
+    const matches = categoryFilter
+      ? words.filter((w) => w.category === categoryFilter)
+      : words
+    return [...matches].sort(
+      (a, b) =>
+        (a.category || '').localeCompare(b.category || '') ||
+        (a.chamorro || '').localeCompare(b.chamorro || '')
+    )
   }, [words, categoryFilter])
 
   const updateField = async (id, field, value) => {
