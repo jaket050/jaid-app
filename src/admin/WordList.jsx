@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { adminApi } from './adminApi'
+import { compareChamorro } from '../utils/chamorroSort'
 
 function EditableCell({ value, onSave, multiline = false }) {
   const [editing, setEditing] = useState(false)
@@ -240,9 +241,12 @@ function WordList({ token, words, categories, loading, error, onChanged }) {
   const [editingId, setEditingId] = useState(null)
   const [categoryFilter, setCategoryFilter] = useState('')
 
+  // CHamoru word A-Z, with or without a category filter.
   const visibleWords = useMemo(() => {
-    if (!categoryFilter) return words
-    return words.filter((w) => w.category === categoryFilter)
+    const matches = categoryFilter
+      ? words.filter((w) => w.category === categoryFilter)
+      : words
+    return [...matches].sort((a, b) => compareChamorro(a.chamorro, b.chamorro))
   }, [words, categoryFilter])
 
   const updateField = async (id, field, value) => {

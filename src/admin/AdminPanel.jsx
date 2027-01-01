@@ -35,7 +35,7 @@ function AdminPanel({ token, onLogout }) {
     for (const w of words) {
       if (w.category) set.add(w.category)
     }
-    return [...set].sort()
+    return [...set].sort((a, b) => a.localeCompare(b))
   }, [words])
 
   return (
